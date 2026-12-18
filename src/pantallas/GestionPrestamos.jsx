@@ -10,6 +10,7 @@ export default function GestionPrestamos({ libros, prestamos, usuarios, plazo, o
   const [errores, setErrores] = useState({});
   const [busqueda, setBusqueda] = useState("");
   const [filtroEstado, setFiltroEstado] = useState("todos");
+  const [buscaLibro, setBuscaLibro] = useState("");
 
   const libroSel = libros.find((l) => l.id === Number(libroId));
   const venceVista = libroSel ? aISO(sumarDiasHabiles(hoy(), plazo)) : null;
@@ -68,14 +69,24 @@ export default function GestionPrestamos({ libros, prestamos, usuarios, plazo, o
             <input value={codigo} onChange={(e) => setCodigo(e.target.value)} placeholder="E202602" />
           </Campo>
           <Campo etiqueta="Libro" error={errores.libro}>
-            <select value={libroId} onChange={(e) => setLibroId(e.target.value)}>
-              <option value="">Selecciona un libro</option>
-              {libros.map((l) => (
-                <option key={l.id} value={l.id}>
-                  {l.titulo} ({stockDisponible(l, prestamos)} disp.)
-                </option>
-              ))}
+            <input
+              type="search"
+              value={buscaLibro}
+              onChange={(e) => setBuscaLibro(e.target.value)}
+              placeholder="Buscar libro por título, autor o categoría"
+            />
+            <select size="5" value={libroId} onChange={(e) => setLibroId(e.target.value)}>
+              {libros
+                .filter((l) => contiene(buscaLibro, l.titulo, l.autor, l.categoria))
+                .map((l) => (
+                  <option key={l.id} value={l.id}>
+                    {l.titulo} ({stockDisponible(l, prestamos)} disp.)
+                  </option>
+                ))}
             </select>
+            {libroSel && (
+              <p className="suave">Libro seleccionado: <strong>{libroSel.titulo}</strong></p>
+            )}
           </Campo>
           {venceVista && (
             <p className="suave">Fecha límite de devolución: <strong>{venceVista}</strong></p>
