@@ -6,7 +6,7 @@ function Barras({ datos, max }) {
       {datos.map((d) => (
         <div className="barra-fila" key={d.nombre}>
           <span className="barra-nombre">{d.nombre}</span>
-          <div className="barra"><span style={{ width: (d.veces / max) * 100 + "%" }} /></div>
+          <div className="grafico-barra"><span style={{ width: (d.veces / max) * 100 + "%" }} /></div>
           <strong>{d.veces}</strong>
         </div>
       ))}
